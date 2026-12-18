@@ -4,7 +4,7 @@ Landing page mitra rekrutmen teknologi independen. Menggunakan Next.js App Route
 
 ## Instalasi
 
-Gunakan Node.js 22 atau 24 dan npm dari folder yang berisi package.json.
+Gunakan Node.js 24 dan npm dari folder yang berisi package.json.
 
 ```sh
 npm ci
@@ -37,7 +37,7 @@ Tes memperbarui delapan PNG di [docs/previews](docs/previews). Jest atau databas
 
 ## Vercel
 
-Hanya setelah mendapat izin publikasi, impor repo pada Vercel dengan preset Next.js dan Node.js 24. Pertahankan build standar dan runtime Node. Aktifkan Deployment Protection untuk preview, batasi akses tim, nonaktifkan analytics dan gunakan SUBMISSION_MODE=preview tanpa kredensial. Cek akses dari sesi tanpa login sebelum membagikan tautan. Jangan gunakan static export karena CSP memerlukan nonce setiap respons halaman.
+Ikuti [panduan Vercel dari HP](docs/VERCEL.md). Konfigurasi `vercel.json` memilih Next.js, menjalankan `npm ci --include=dev` dan `npm run build:vercel`. Node.js 24.x ditentukan di package.json. Untuk uji lokal, jalankan dua perintah tersebut secara berurutan di salinan bersih. Mode default tetap preview, termasuk pada domain produksi Vercel.
 
 Pengiriman live dikunci. [Panduan kesiapan produksi](docs/PRODUCTION-READINESS.md) menjelaskan prasyarat, kontrak penerima, dan pengelolaan rahasia. Integrasi Google Forms tidak didukung. Perubahan environment memerlukan build dan deployment ulang.
 

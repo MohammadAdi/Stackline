@@ -2,9 +2,13 @@
   "name": "stacklane",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:vercel": "node scripts/check-vercel.mjs && npm run test:security && npm run build",
     "start": "next start",
     "test": "node scripts/check.mjs",
     "typecheck": "tsc --noEmit",

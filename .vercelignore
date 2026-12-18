@@ -1,0 +1,11 @@
+.env*
+**/.env*
+.next/
+.security-tests/
+node_modules/
+*.tsbuildinfo
+*.log
+*.zip
+docs/
+AGENTS.md
+README.md

@@ -1,6 +1,10 @@
+const deploymentHost =
+  (process.env.VERCEL_ENV === "production" &&
+    process.env.VERCEL_PROJECT_PRODUCTION_URL) ||
+  process.env.VERCEL_URL;
 const origin =
   process.env.SITE_URL ||
-  (process.env.VERCEL_URL ? "https://" + process.env.VERCEL_URL : undefined);
+  (deploymentHost ? "https://" + deploymentHost : undefined);
 if (origin && !/^https:\/\/[a-z0-9.-]+$/i.test(origin))
   throw Error("Invalid public origin");
 const linkedin = process.env.NEXT_PUBLIC_LINKEDIN_URL || "";
