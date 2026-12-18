@@ -1,0 +1,20 @@
+# Keputusan rilis
+
+**Preview pribadi siap untuk peninjauan visual. Pengumpulan data nyata belum diizinkan.** Jangan memasukkan rahasia produksi ke preview. Jangan mengaktifkan live selama H2 atau H3 masih membutuhkan bukti eksternal. Tidak ada klaim kepatuhan hukum.
+
+## Prasyarat dan konfigurasi
+
+1. Tunjuk operator privasi dan setujui pemberitahuan, retensi, dasar pemrosesan, lokasi penyimpanan dan prosedur eskalasi. Sediakan PRIVACY_EMAIL publik yang dipantau.
+2. Gunakan project dan secret store berbeda untuk development, preview dan production. Lindungi preview dengan autentikasi deployment. Uji akses anonim terpisah. Larang telemetry formulir dan perekaman sesi. Pertahankan SUBMISSION_MODE=preview sampai peninjauan selesai.
+3. Batasi origin produksi ke HTTPS resmi di Vercel. Pastikan koneksi HTTP dialihkan sebelum data masuk, host alternatif tidak menerima POST, tidak ada jalur bypass edge, header x-vercel-forwarded-for dibersihkan dan ditulis ulang platform menjadi satu alamat IP terpercaya. Jika tidak terbukti, tetap nonaktif. Terapkan limit byte dan frekuensi sebelum handler, termasuk body rusak.
+4. Siapkan Redis REST khusus dengan TLS, enkripsi saat tersimpan, TTL, akses minimal ke prefix stacklane dan operasi EVAL, INCR, EXPIRE, SET. Verifikasi kebijakan provider untuk perintah tersebut. Uji pemakaian lintas instance dan masa kedaluwarsa. Batasi Turnstile pada domain yang disetujui dan verifikasi action untuk tiap jenis formulir.
+5. Setujui API privat, akses tulis saja, enkripsi, retensi dan kontrak di bawah. Batasi egress ke origin tersebut, Redis resmi dan Cloudflare. Larang public sharing, endpoint kandidat, redirect dan pemuatan link dari payload. Verifikasi DNS, TLS, autentikasi dan isolasi jaringan.
+6. Gunakan environment production untuk SITE_URL, PRIVATE_API_ORIGIN, REDIS_REST_ORIGIN, REDIS_REST_TOKEN, SIGNING_KEY, LIMIT_KEY, TURNSTILE_SITE_KEY dan TURNSTILE_SECRET. Buat dua kunci HMAC terpisah dengan minimal 32 byte acak masing-masing. Jangan menyalin kunci atau URL rahasia ke Git. Origin hanya scheme dan host, tanpa trailing slash, path, token, port atau query. Site key Turnstile adalah nilai publik. Rahasia lain tetap di server.
+7. Setelah persetujuan, tambahkan sidik SHA-256 hex dari JSON.stringify([SITE_URL, PRIVATE_API_ORIGIN, REDIS_REST_ORIGIN]) ke approved di src/lib/services/config.ts melalui tinjauan kode. Daftar saat ini kosong. Jangan membuat bypass atau mengubah identitas environment. Buktikan kontrol lewat lingkungan uji terisolasi dengan kredensial khusus uji sebelum rilis. Bila belum memungkinkan, biarkan live terkunci.
+8. Rilis terpisah memerlukan persetujuan pemilik, bukti checklist dan build baru. Gunakan SUBMISSION_MODE=live hanya pada Vercel production. Konfigurasi yang tidak lengkap ditolak. Untuk rollback, blokir rute di edge, kembalikan preview tanpa rahasia dan redeploy. Rotasi kredensial jika perlu.
+
+## Kontrak REST privat untuk penerima yang akan datang
+
+Server mengirim JSON ke /v1/inquiries/business atau /v1/inquiries/talent. Payload memuat data terverifikasi dan receivedAt. Talent juga memiliki consent dengan version, recordedAt, recruitment, opportunities, marketing dan employerDisclosure false. Kunci data mengikuti src/lib/validations/inquiry.ts. Tidak ada URL webhook publik. Penerima harus menolak request yang tidak ditandatangani.
+
+Hitung HMAC-SHA256 hex dengan SIGNING_KEY atas POST, path, X-Timestamp, Idempotency-Key dan body UTF-8 asli, disambung karakter LF tanpa LF penutup. Bandingkan X-Signature secara konstan waktu. Periksa skew maksimal lima menit dan simpan ID idempotensi secara atomik bersama bukti consent. Tolak ID sama dengan body berbeda. Jangan merender HTML atau memproses input sebagai kode. Gunakan parameter database dan pembatasan akses per peran. Balas 204 hanya sesudah penyimpanan privat berhasil. Jangan kembalikan data kandidat. Uji pemulihan, duplikat, penghapusan, penarikan consent dan log tersanitasi. Pengiriman bertanda tangan sudah dibuat. Implementasi penyimpanan dan verifikasi penerima belum tersedia.

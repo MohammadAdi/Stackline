@@ -1,0 +1,24 @@
+const origin =
+  process.env.SITE_URL ||
+  (process.env.VERCEL_URL ? "https://" + process.env.VERCEL_URL : undefined);
+if (origin && !/^https:\/\/[a-z0-9.-]+$/i.test(origin))
+  throw Error("Invalid public origin");
+const linkedin = process.env.NEXT_PUBLIC_LINKEDIN_URL || "";
+if (
+  linkedin &&
+  !/^https:\/\/(www\.)?linkedin\.com\/(in|company)\/[\w%-]+\/?$/i.test(linkedin)
+)
+  throw Error("Invalid public LinkedIn URL");
+export const site = {
+  name: "Stacklane",
+  title: "Technology Talent Partner",
+  description:
+    "Engineering-led IT talent sourcing, technical screening and recruitment partnerships for companies and technology professionals.",
+  founder: "Mohammad Adi Fadilah",
+  role: "Founder & Technical Talent Partner",
+  portrait: "",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
+  linkedin,
+  url: origin,
+};
+export type Audience = "business" | "talent";
