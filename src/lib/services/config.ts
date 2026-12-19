@@ -37,7 +37,12 @@ const settings = z.object({
 });
 export type Live = z.output<typeof settings>;
 export function loadConfig(env: NodeJS.ProcessEnv): Live | null {
-  if (!env.SUBMISSION_MODE || env.SUBMISSION_MODE === "preview") return null;
+  if (
+    !env.SUBMISSION_MODE ||
+    env.SUBMISSION_MODE === "preview" ||
+    env.SUBMISSION_MODE === "production"
+  )
+    return null;
   const parsed = settings.safeParse(env);
   const fail = () => {
     throw Error("Live submission settings missing or not approved.");
