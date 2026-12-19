@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "outDir": ".security-tests",
+    "rootDir": "src",
+    "module": "commonjs",
+    "target": "ES2022",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": false
+  },
+  "include": [
+    "src/lib/services/config.ts",
+    "src/lib/services/submission.ts",
+    "src/lib/validations/inquiry.ts",
+    "src/config/site.ts"
+  ]
+}
