@@ -39,6 +39,12 @@ Tes memperbarui delapan PNG di [docs/previews](docs/previews). Jest atau databas
 
 Ikuti [panduan Vercel dari HP](docs/VERCEL.md). Konfigurasi `vercel.json` memilih Next.js, menjalankan `npm ci --include=dev` dan `npm run build:vercel`. Node.js 24.x ditentukan di package.json. Untuk uji lokal, jalankan dua perintah tersebut secara berurutan di salinan bersih. Mode default tetap preview, termasuk pada domain produksi Vercel.
 
+## GitHub Actions CI/CD
+
+Workflow [ci-cd.yml](.github/workflows/ci-cd.yml) berjalan pada pull request dan push ke `main`. Workflow memasang dependency dari lockfile, menjalankan audit npm, typecheck, security test dan build preview. Job deploy berada di belakang variable repository `VERCEL_DEPLOY_ENABLED=true`, sehingga deployment tidak aktif hanya karena secret tersedia.
+
+Untuk mengaktifkan deployment otomatis setelah review, tambahkan repository secrets `VERCEL_TOKEN` dan `VERCEL_ORG_ID`, lalu tambahkan repository variable `VERCEL_DEPLOY_ENABLED` dengan nilai `true`. Gunakan token Vercel dengan scope project minimum. Set environment GitHub bernama `production` dan tambahkan approval reviewer bila diperlukan. Vercel Git Integration tetap dapat dipakai sebagai jalur deployment terpisah.
+
 Pengiriman live dikunci. [Panduan kesiapan produksi](docs/PRODUCTION-READINESS.md) menjelaskan prasyarat, kontrak penerima, dan pengelolaan rahasia. Integrasi Google Forms tidak didukung. Perubahan environment memerlukan build dan deployment ulang.
 
 - [Desain keamanan](docs/SECURITY.md)
