@@ -14,10 +14,14 @@ if (privateKeys.some((key) => env["NEXT_PUBLIC_" + key])) {
   throw new Error("Remove private integration settings from public variables.");
 }
 
-if (mode === "preview") {
-  if (privateKeys.some((key) => env[key])) {
-    throw new Error("Remove live integration settings from this preview build.");
-  }
-} else if (mode !== "live" || env.VERCEL_ENV !== "production") {
-  throw new Error("Only preview mode is supported outside production.");
+if (mode !== "preview" && mode !== "live") {
+  throw new Error("SUBMISSION_MODE must be either preview or live.");
+}
+
+if (mode === "preview" && privateKeys.some((key) => env[key])) {
+  throw new Error("Remove live integration settings from this preview build.");
+}
+
+if (mode === "live" && env.VERCEL_ENV !== "production") {
+  throw new Error("Live submission is only allowed in Vercel Production.");
 }
