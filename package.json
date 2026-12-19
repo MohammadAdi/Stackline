@@ -12,7 +12,7 @@
     "start": "next start",
     "test": "node scripts/check.mjs",
     "typecheck": "tsc --noEmit",
-    "test:security": "tsc --outDir .security-tests --module commonjs --target ES2022 --esModuleInterop --skipLibCheck --strict src/lib/services/config.ts src/lib/services/submission.ts && node --conditions=react-server scripts/security.mjs",
+    "test:security": "tsc -p tsconfig.security.json && node --conditions=react-server scripts/security.mjs",
     "test:preview": "node scripts/preview.mjs"
   },
   "dependencies": {
