@@ -83,7 +83,7 @@ try {
       await dialog.waitFor({ state: "detached" });
     };
     for (const talent of [false, true]) {
-      const label = talent ? "Join Talent Network" : "Find IT Talent";
+      const label = talent ? "Join Talent Network" : "Discuss Hiring Needs";
       await button(label).click();
       await dialog.waitFor();
       await fit();

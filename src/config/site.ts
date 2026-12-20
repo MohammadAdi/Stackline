@@ -20,6 +20,9 @@ export const site = {
     "Engineering-led IT talent sourcing, technical screening and recruitment partnerships for companies and technology professionals.",
   founder: "Mohammad Adi Fadilah",
   role: "Founder & Technical Talent Partner",
+  responseNote:
+    process.env.NEXT_PUBLIC_RESPONSE_NOTE ||
+    "Confidential conversations welcome.",
   portrait: "",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
   linkedin,

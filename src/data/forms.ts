@@ -62,13 +62,14 @@ export const fields: Record<Audience, Field[]> = {
 export const formCopy = {
   business: {
     title: "Business Inquiry",
-    intro: "Tell us who you’re looking for and what they’ll work on.",
+    intro:
+      "Share the essentials. We can clarify the rest in a confidential conversation.",
     action: "Send Inquiry",
   },
   talent: {
     title: "Join Our Talent Network",
     intro:
-      "Joining is free. Registration does not guarantee employment. We share your information with prospective employers only with your permission.",
+      "Joining is free. Registration takes a few minutes and does not guarantee employment. We share your information with prospective employers only with your permission.",
     action: "Register",
   },
   preview:

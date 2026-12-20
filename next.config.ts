@@ -3,6 +3,9 @@ const config: NextConfig = {
   devIndicators: false,
   poweredByHeader: false,
   logging: false,
+  experimental: {
+    useTypeScriptCli: true,
+  },
   async headers() {
     return [
       {

@@ -22,7 +22,7 @@ export const hero = {
     "with the",
     "Right Opportunities.",
   ],
-  hire: "Find IT Talent",
+  hire: "Discuss Hiring Needs",
   join: "Join Talent Network",
 };
 export const services = [
@@ -48,6 +48,24 @@ export const strengths = [
   "Carefully selected candidates",
   "Transparent communication",
   "Long-term professional relationships",
+];
+export const clientDeliverables = [
+  {
+    title: "Requirement alignment",
+    text: "Clarify the role, team context and technical problems before sourcing begins.",
+  },
+  {
+    title: "Curated shortlist",
+    text: "Meet relevant professionals selected for experience, goals and practical fit.",
+  },
+  {
+    title: "Technical conversation",
+    text: "Explore project decisions, trade-offs and working style through an engineering lens.",
+  },
+  {
+    title: "Permission-led introduction",
+    text: "Candidate profiles are shared only when the professional agrees to an introduction.",
+  },
 ];
 export const roles = [
   ["Software Engineering", CodeXml],
@@ -116,4 +134,27 @@ export const content = {
   discuss: "Discuss Your Hiring Needs",
   register: "Join Our Talent Network",
   disclosure: `Independently operated by ${site.founder}.`,
+  trustNote:
+    "Confidential conversation. No obligation. Candidate profiles are shared only with permission.",
+  receiveTitle: "A Clearer Path from Requirement to Introduction.",
+  receiveIntro:
+    "Every engagement starts with context. We take time to understand the role, then make focused introductions that respect both sides of the conversation.",
+  faq: [
+    [
+      "What types of roles can you support?",
+      "We currently focus on technology roles across software engineering, backend and frontend development, fullstack development, QA, cloud and DevOps, database engineering, and business or system analysis.",
+    ],
+    [
+      "How does technical screening work?",
+      "An experienced software engineer holds a practical discussion with the candidate about past work, technical decisions and trade-offs. The scope is agreed with each hiring team.",
+    ],
+    [
+      "Are candidate profiles shared without permission?",
+      "No. We ask for the candidate’s permission before making an identifiable introduction to a prospective employer.",
+    ],
+    [
+      "Does joining the talent network guarantee employment?",
+      "No. Joining is free and creates an opportunity to be considered for relevant roles. Employment decisions remain with the candidate and employer.",
+    ],
+  ],
 };
