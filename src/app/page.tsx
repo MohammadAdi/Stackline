@@ -51,7 +51,7 @@ export default function Home() {
         </section>
         <section id="services" className="tint section">
           <div className="wrap">
-            <p className="eyebrow center">Our Services</p>
+            <p className="eyebrow center">Services</p>
             <h2 className="text-center">{content.services}</h2>
             <div className="grid md:grid-cols-3 gap-6 services">
               {services.map(({ title, text, icon: Icon }, i) => (
@@ -69,7 +69,7 @@ export default function Home() {
         <section id="what-you-receive" className="section wrap">
           <div className="receive-head">
             <div>
-              <p className="eyebrow">For Companies</p>
+              <p className="eyebrow">For companies</p>
               <h2>{content.receiveTitle}</h2>
             </div>
             <p>{content.receiveIntro}</p>
@@ -95,7 +95,7 @@ export default function Home() {
             />
           </div>
           <div>
-            <p className="eyebrow">Why Partner With Us</p>
+            <p className="eyebrow">A little context</p>
             <h2>{content.why}</h2>
             <p className="my-6">{content.perspective}</p>
             <ul className="grid gap-3">
@@ -113,7 +113,7 @@ export default function Home() {
         </section>
         <section className="section tint text-center">
           <div className="wrap">
-            <p className="eyebrow center">Technology Expertise</p>
+            <p className="eyebrow center">Recruitment focus</p>
             <h2>{content.expertise}</h2>
             <p className="mx-auto mt-5 max-w-2xl">{content.focus}</p>
             <ul className="roles grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -130,7 +130,7 @@ export default function Home() {
         <section id="about" className="tint section">
           <div className="wrap split">
             <div>
-              <p className="eyebrow">About Us</p>
+              <p className="eyebrow">About Stacklane</p>
               <h2>
                 {content.about[0]}
                 <br />
@@ -151,6 +151,7 @@ export default function Home() {
                   <p>{site.role}</p>
                 </div>
               </div>
+              <p className="industry-note">{content.industryNote}</p>
             </div>
             <div className="grid gap-4">
               <p>{content.founderIntro}</p>
@@ -162,8 +163,8 @@ export default function Home() {
         <section className="section tint faq-section">
           <div className="wrap faq-layout">
             <div>
-              <p className="eyebrow">Before We Connect</p>
-              <h2>Useful answers for a first conversation.</h2>
+              <p className="eyebrow">Before we connect</p>
+              <h2>A few practical answers.</h2>
               <p className="mt-5">{site.responseNote}</p>
             </div>
             <div className="faq-list">

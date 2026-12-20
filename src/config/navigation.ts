@@ -1,7 +1,7 @@
 export const navigation = [
-  ["For Companies", "companies"],
-  ["For Talents", "talents"],
-  ["Our Services", "services"],
-  ["Our Approach", "approach"],
-  ["About Us", "about"],
+  ["For companies", "companies"],
+  ["For talent", "talents"],
+  ["Services", "services"],
+  ["Approach", "approach"],
+  ["About", "about"],
 ];
