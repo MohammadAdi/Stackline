@@ -17,13 +17,13 @@ export const site = {
   name: "Stacklane",
   title: "Technology Talent Partner",
   description:
-    "Engineering-led IT talent sourcing, technical screening and recruitment partnerships for companies and technology professionals.",
+    "Technology talent sourcing and practical technical conversations, led by a software engineer.",
   founder: "Mohammad Adi Fadilah",
-  role: "Founder & Technical Talent Partner",
+  role: "Founder & Senior Software Engineer",
   responseNote:
     process.env.NEXT_PUBLIC_RESPONSE_NOTE ||
     "Confidential conversations welcome.",
-  portrait: "",
+  portrait: "/images/founder.webp",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
   linkedin,
   url: origin,

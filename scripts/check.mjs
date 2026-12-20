@@ -46,6 +46,11 @@ try {
         }),
       );
     });
+    const hero = page.locator("#home");
+    assert.equal(await hero.locator("img").count(), 1);
+    assert.equal(await hero.locator(".hero-photo img").count(), 1);
+    const founder = await page.locator("#about .byline h3").innerText();
+    assert.ok(!(await hero.innerText()).includes(founder));
     const screenshot = (file, fullPage = false) =>
       page.screenshot({
         path: folder + "/" + file + ".png",
@@ -83,8 +88,11 @@ try {
       await dialog.waitFor({ state: "detached" });
     };
     for (const talent of [false, true]) {
-      const label = talent ? "Join Talent Network" : "Discuss Hiring Needs";
-      await button(label).click();
+      const label = talent ? "Join our network" : "Let's talk";
+      await page
+        .locator("#home")
+        .getByRole("button", { name: label, exact: true })
+        .click();
       await dialog.waitFor();
       await fit();
       assert.match(await dialog.innerText(), /Preview mode/);
@@ -140,7 +148,10 @@ try {
       assert.equal(new URL(page.url()).search, "");
       await close();
       assert.ok(
-        await button(label).evaluate((el) => el === document.activeElement),
+        await page
+          .locator("#home")
+          .getByRole("button", { name: label, exact: true })
+          .evaluate((el) => el === document.activeElement),
       );
     }
     const openNav = async () => {
@@ -179,9 +190,9 @@ try {
       }
     }
     await page.getByRole("tab", { name: "For Talents" }).press("ArrowLeft");
-    await page.getByText("Share Your Requirements").waitFor();
+    await page.getByText("Share the context").waitFor();
     await page.getByRole("tab", { name: "For Talents" }).click();
-    await page.getByText("Connect with Employers").waitFor();
+    await page.getByText("Connect with an employer").waitFor();
     for (const trigger of await page.locator(".process .btn,.cta .btn").all()) {
       await trigger.click();
       await dialog.waitFor();

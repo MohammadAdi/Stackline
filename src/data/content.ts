@@ -14,57 +14,53 @@ import {
 import { site } from "@/config/site";
 
 export const hero = {
+  heading: "Tech hiring,",
+  emphasis: "made personal.",
   intro:
-    "We help businesses build stronger technology teams through carefully selected talent, technical expertise, and meaningful professional connections.",
-  heading: [
-    "Connecting Great",
-    "Tech Talent",
-    "with the",
-    "Right Opportunities.",
-  ],
-  hire: "Discuss Hiring Needs",
-  join: "Join Talent Network",
+    "We get to know your team and what you're looking for before introducing you to candidates.",
+  hire: "Let's talk",
+  join: "Join our network",
 };
 export const services = [
   {
     icon: UserSearch,
     title: "IT Talent Sourcing",
-    text: "Discover technology professionals whose experience, skills, and career goals align with your business needs.",
+    text: "I look for people whose experience fits the work, the team and the direction of the role.",
   },
   {
     icon: ClipboardCheck,
     title: "Technical Screening",
-    text: "Gain a clearer understanding of candidates through practical technical discussions led by an experienced software engineer.",
+    text: "I discuss past projects, decisions and trade-offs so the conversation goes beyond a list of keywords.",
   },
   {
     icon: Handshake,
     title: "Recruitment Partnership",
-    text: "Extend your recruitment capabilities through flexible collaboration and targeted technology talent sourcing.",
+    text: "Bring me in when you need focused support for a technology search or an extra technical perspective.",
   },
 ];
 export const strengths = [
-  "Firsthand engineering experience",
-  "Practical technical assessment",
-  "Carefully selected candidates",
-  "Transparent communication",
-  "Long-term professional relationships",
+  "11 years in software engineering",
+  "Experience across several industries",
+  "Practical conversations about real work",
+  "Clear communication on both sides",
+  "Candidate consent before an introduction",
 ];
 export const clientDeliverables = [
   {
-    title: "Requirement alignment",
-    text: "Clarify the role, team context and technical problems before sourcing begins.",
+    title: "Start with the role",
+    text: "We talk through the team, the systems and the problem the new person needs to help solve.",
   },
   {
-    title: "Curated shortlist",
-    text: "Meet relevant professionals selected for experience, goals and practical fit.",
+    title: "Search with context",
+    text: "I look for relevant experience and a genuine interest in the opportunity.",
   },
   {
-    title: "Technical conversation",
-    text: "Explore project decisions, trade-offs and working style through an engineering lens.",
+    title: "Have a technical conversation",
+    text: "Candidates can explain what they built, why they made certain decisions and what they want next.",
   },
   {
-    title: "Permission-led introduction",
-    text: "Candidate profiles are shared only when the professional agrees to an introduction.",
+    title: "Make the introduction",
+    text: "I share a candidate’s details only after they agree to speak with your team.",
   },
 ];
 export const roles = [
@@ -80,81 +76,81 @@ export const roles = [
 export const steps = {
   companies: [
     [
-      "Share Your Requirements",
-      "Tell us about the role, your team and the problems the new hire will solve.",
+      "Share the context",
+      "Tell me about the role, your team and the problems the new hire will solve.",
     ],
     [
-      "Talent Sourcing",
-      "We look for people with relevant experience and an interest in your opportunity.",
+      "I search with context",
+      "I look for people with relevant experience and a genuine interest in the opportunity.",
     ],
     [
-      "Technical Screening",
-      "An engineer discusses past projects, technical decisions and trade-offs with candidates.",
+      "Have a technical conversation",
+      "I discuss past projects, technical decisions and trade-offs with candidates.",
     ],
     [
-      "Candidate Introduction",
-      "With permission, we introduce shortlisted candidates and explain why they could fit.",
+      "Make an introduction",
+      "With permission, I introduce relevant candidates and explain why the role may fit.",
     ],
   ],
   talents: [
     [
-      "Join Our Network",
+      "Join the network",
       "Register for free and tell us what you want from your next role.",
     ],
     [
-      "Share Your Experience",
+      "Share your experience",
       "Walk us through your work, the tools you use and the challenges you enjoy.",
     ],
     [
-      "Explore Relevant Opportunities",
+      "Explore relevant opportunities",
       "Review roles that align with your goals, preferred work arrangement and availability.",
     ],
     [
-      "Connect with Employers",
+      "Connect with an employer",
       "You decide which introductions to accept before we share your profile.",
     ],
   ],
 };
 export const content = {
-  services: "The Right Talent Makes the Difference.",
-  why: "Technology Recruitment with an Engineering Perspective.",
+  services: "Where I can help",
+  why: "Technical context matters in hiring.",
   perspective:
-    "Our founder draws on 10+ years in software engineering to explore how candidates make decisions, solve problems and work with a team.",
-  expertise: "Technology Roles We Connect.",
+    "I have spent 11 years building software and working with technical teams. That experience helps me ask better questions about the work, without turning a first conversation into an exam.",
+  expertise: "Roles I currently work with",
   focus:
-    "We source talent across these disciplines and agree on the scope of technical screening with each hiring team.",
-  about: ["Built on Technology.", "Driven by People."],
-  founderIntro: `${site.name} is an independent technology talent initiative operated by ${site.founder}, a Senior Backend Developer with over 10 years of experience in software development.`,
-  bio: "His background includes technical leadership, enterprise application development and system integration. He has worked on recruitment automation and CRM systems using technologies including C#, .NET, SQL Server and Azure.",
+    "My background is strongest in backend and enterprise software, but the conversations are shaped around the role—not a single technology stack.",
+  about: ["An engineer’s view", "of technology hiring."],
+  founderIntro: `${site.name} is an independent technology talent initiative led by ${site.founder}, a Senior Software Engineer with 11 years of experience in software development, technical leadership, enterprise applications and system integration.`,
+  bio: "He has worked across automotive, banking, insurance, mining and manufacturing. His technical background includes C#, .NET, SQL Server and Azure, as well as recruitment automation and CRM systems.",
   connection:
-    "That experience shapes each introduction. Each conversation covers the problems a team needs to solve and what the candidate wants to learn next.",
-  cta: "Let’s Build Stronger Technology Teams Together.",
+    "That is the perspective behind Stacklane. Each conversation covers the work a team needs to do and what a candidate wants to learn next.",
+  industryNote:
+    "Experience across automotive, banking, insurance, mining and manufacturing.",
+  cta: "Have a technology role to talk through?",
   invite:
-    "Whether you’re looking for technology professionals or exploring your next career opportunity, we’d love to connect.",
-  discuss: "Discuss Your Hiring Needs",
-  register: "Join Our Talent Network",
+    "Send the context you have. We can work out the next step in a confidential conversation.",
+  discuss: "Talk about a role",
+  register: "Join the network",
   disclosure: `Independently operated by ${site.founder}.`,
-  trustNote:
-    "Confidential conversation. No obligation. Candidate profiles are shared only with permission.",
-  receiveTitle: "A Clearer Path from Requirement to Introduction.",
+  receiveTitle: "A practical way to start",
   receiveIntro:
-    "Every engagement starts with context. We take time to understand the role, then make focused introductions that respect both sides of the conversation.",
+    "You do not need a perfect job description before reaching out. A short conversation is enough to understand whether I can help.",
   faq: [
     [
-      "What types of roles can you support?",
-      "We currently focus on technology roles across software engineering, backend and frontend development, fullstack development, QA, cloud and DevOps, database engineering, and business or system analysis.",
+      "What kind of roles do you work with?",
+      "I currently work with software engineering, backend and frontend development, fullstack development, QA, cloud and DevOps, database engineering, and business or system analysis roles.",
     ],
     [
-      "How does technical screening work?",
-      "An experienced software engineer holds a practical discussion with the candidate about past work, technical decisions and trade-offs. The scope is agreed with each hiring team.",
+      "What does a technical conversation cover?",
+      "We talk about past work, technical decisions and trade-offs. The scope is agreed with the hiring team so it stays relevant to the role.",
     ],
     [
-      "Are candidate profiles shared without permission?",
-      "No. We ask for the candidate’s permission before making an identifiable introduction to a prospective employer.",
+      "Do you share candidate details without permission?",
+      "No. I ask for permission before making an identifiable introduction to a prospective employer.",
     ],
     [
-      "Does joining the talent network guarantee employment?",
-      "No. Joining is free and creates an opportunity to be considered for relevant roles. Employment decisions remain with the candidate and employer.",
+      "Does joining the network guarantee a job?",
+      "No. Joining is free and simply creates an opportunity to hear about relevant roles. The decision remains with the candidate and employer.",
     ],
   ],
 };

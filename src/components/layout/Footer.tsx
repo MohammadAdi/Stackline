@@ -50,8 +50,8 @@ export function Footer() {
           </div>
           <div>
             <h3>Connect</h3>
-            <a href="/#companies">Find IT Talent</a>
-            <a href="/#talents">Join Talent Network</a>
+            <a href="/#companies">Talk about a role</a>
+            <a href="/#talents">Join the network</a>
             <Contact />
             <a href="/privacy">Privacy Policy</a>
           </div>

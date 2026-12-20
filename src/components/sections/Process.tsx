@@ -26,7 +26,8 @@ export function Process() {
       {groups.map((key) => (
         <span key={key} id={key} className="absolute top-0 left-0" />
       ))}
-      <h2>How It Works</h2>
+      <p className="eyebrow center">The first conversation</p>
+      <h2>A straightforward way to start</h2>
       <div className="switch" role="tablist" aria-label="How it works">
         {groups.map((key, i) => (
           <button

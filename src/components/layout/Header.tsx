@@ -43,7 +43,7 @@ export function Header() {
           ))}
         </nav>
         <a className="btn primary connect" href="/#connect">
-          Let’s Connect <ArrowUpRight size={18} />
+          Let’s talk <ArrowUpRight size={18} />
         </a>
       </div>
     </header>
