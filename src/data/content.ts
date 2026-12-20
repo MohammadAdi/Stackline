@@ -14,16 +14,12 @@ import {
 import { site } from "@/config/site";
 
 export const hero = {
+  heading: "Tech hiring,",
+  emphasis: "made personal.",
   intro:
-    "I help companies find technology professionals by starting with the work itself: the team, the systems and the problems the role needs to solve.",
-  heading: [
-    "Technology hiring",
-    "with context.",
-    "From someone",
-    "who has done the work.",
-  ],
-  hire: "Talk about a role",
-  join: "Join the network",
+    "We get to know your team and what you're looking for before introducing you to candidates.",
+  hire: "Let's talk",
+  join: "Join our network",
 };
 export const services = [
   {
@@ -136,8 +132,6 @@ export const content = {
   discuss: "Talk about a role",
   register: "Join the network",
   disclosure: `Independently operated by ${site.founder}.`,
-  trustNote:
-    "Confidential conversation. No obligation. Candidate profiles are shared only with permission.",
   receiveTitle: "A practical way to start",
   receiveIntro:
     "You do not need a perfect job description before reaching out. A short conversation is enough to understand whether I can help.",

@@ -23,9 +23,7 @@ export default function Home() {
             <div>
               <p className="eyebrow">{site.title}</p>
               <h1>
-                {hero.heading[0]} <br />
-                <em>{hero.heading[1]}</em> {hero.heading[2]} <br />
-                {hero.heading[3]}
+                {hero.heading} <span>{hero.emphasis}</span>
               </h1>
               <p className="lead">{hero.intro}</p>
               <div className="actions">
@@ -34,14 +32,13 @@ export default function Home() {
                   {hero.join}
                 </Trigger>
               </div>
-              <p className="trust-note">{content.trustNote}</p>
             </div>
             <div className="hero-photo">
               <Image
                 src="/images/engineering.webp"
                 alt="Two engineers reviewing their work together at a monitor in a sunlit office"
                 fill
-                sizes="(max-width: 760px) 100vw, (max-width: 1100px) 72vw, 828px"
+                sizes="(max-width: 760px) 89vw, (max-width: 1364px) 43vw, 576px"
                 className="object-cover"
                 preload
                 quality={85}
@@ -138,13 +135,15 @@ export default function Home() {
               </h2>
               <div className="byline">
                 {site.portrait && (
-                  <Image
-                    src={site.portrait}
-                    width={72}
-                    height={72}
-                    className="rounded-full object-cover size-18"
-                    alt={site.founder}
-                  />
+                  <div className="size-18 shrink-0 overflow-hidden rounded-full">
+                    <Image
+                      src={site.portrait}
+                      width={144}
+                      height={144}
+                      className="w-[200%] max-w-none -translate-x-1/4"
+                      alt=""
+                    />
+                  </div>
                 )}
                 <div>
                   <h3>{site.founder}</h3>

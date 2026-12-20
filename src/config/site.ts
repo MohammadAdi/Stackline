@@ -23,7 +23,7 @@ export const site = {
   responseNote:
     process.env.NEXT_PUBLIC_RESPONSE_NOTE ||
     "Confidential conversations welcome.",
-  portrait: "",
+  portrait: "/images/founder.webp",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
   linkedin,
   url: origin,

@@ -46,6 +46,11 @@ try {
         }),
       );
     });
+    const hero = page.locator("#home");
+    assert.equal(await hero.locator("img").count(), 1);
+    assert.equal(await hero.locator(".hero-photo img").count(), 1);
+    const founder = await page.locator("#about .byline h3").innerText();
+    assert.ok(!(await hero.innerText()).includes(founder));
     const screenshot = (file, fullPage = false) =>
       page.screenshot({
         path: folder + "/" + file + ".png",
@@ -83,7 +88,7 @@ try {
       await dialog.waitFor({ state: "detached" });
     };
     for (const talent of [false, true]) {
-      const label = talent ? "Join the network" : "Talk about a role";
+      const label = talent ? "Join our network" : "Let's talk";
       await page
         .locator("#home")
         .getByRole("button", { name: label, exact: true })
