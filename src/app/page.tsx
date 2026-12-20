@@ -1,7 +1,14 @@
 import Image from "next/image";
 import { CircleCheck } from "lucide-react";
 import { site } from "@/config/site";
-import { services, strengths, roles, content, hero } from "@/data/content";
+import {
+  services,
+  strengths,
+  roles,
+  content,
+  hero,
+  clientDeliverables,
+} from "@/data/content";
 import { Forms, Trigger } from "@/components/forms/Dialog";
 import { Process } from "@/components/sections/Process";
 import { Contact } from "@/components/layout/Footer";
@@ -27,6 +34,7 @@ export default function Home() {
                   {hero.join}
                 </Trigger>
               </div>
+              <p className="trust-note">{content.trustNote}</p>
             </div>
             <div className="hero-photo">
               <Image
@@ -56,6 +64,24 @@ export default function Home() {
                 </article>
               ))}
             </div>
+          </div>
+        </section>
+        <section id="what-you-receive" className="section wrap">
+          <div className="receive-head">
+            <div>
+              <p className="eyebrow">For Companies</p>
+              <h2>{content.receiveTitle}</h2>
+            </div>
+            <p>{content.receiveIntro}</p>
+          </div>
+          <div className="deliverables grid sm:grid-cols-2 lg:grid-cols-4">
+            {clientDeliverables.map((item, index) => (
+              <article key={item.title}>
+                <span className="step-number">0{index + 1}</span>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </article>
+            ))}
           </div>
         </section>
         <section className="section wrap split" id="approach">
@@ -130,6 +156,23 @@ export default function Home() {
               <p>{content.founderIntro}</p>
               <p>{content.bio}</p>
               <p>{content.connection}</p>
+            </div>
+          </div>
+        </section>
+        <section className="section tint faq-section">
+          <div className="wrap faq-layout">
+            <div>
+              <p className="eyebrow">Before We Connect</p>
+              <h2>Useful answers for a first conversation.</h2>
+              <p className="mt-5">{site.responseNote}</p>
+            </div>
+            <div className="faq-list">
+              {content.faq.map(([question, answer]) => (
+                <details key={question}>
+                  <summary>{question}</summary>
+                  <p>{answer}</p>
+                </details>
+              ))}
             </div>
           </div>
         </section>

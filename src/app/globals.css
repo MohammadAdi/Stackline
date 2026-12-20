@@ -182,6 +182,13 @@ nav {
   margin-top: 24px;
   letter-spacing: -0.01em;
 }
+.trust-note {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-teal-dark);
+  max-width: 520px;
+  margin-top: 16px;
+}
 .actions {
   display: flex;
   gap: 16px;
@@ -232,6 +239,79 @@ nav {
 .services,
 .roles {
   margin-top: 44px;
+}
+.receive-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+  align-items: end;
+}
+.receive-head > p {
+  max-width: 520px;
+  margin-bottom: 4px;
+}
+.deliverables {
+  gap: 16px;
+  margin-top: 42px;
+}
+.deliverables article {
+  padding: 26px;
+}
+.step-number {
+  display: block;
+  color: var(--color-teal-dark);
+  font-size: 14px;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  margin-bottom: 24px;
+}
+.deliverables h3 {
+  font-size: 20px;
+}
+.faq-section {
+  background: #eef5f7;
+}
+.faq-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 10%;
+  align-items: start;
+}
+.faq-list {
+  border-top: 1px solid #c9d6de;
+}
+.faq-list details {
+  border-bottom: 1px solid #c9d6de;
+  padding: 20px 0;
+}
+.faq-list summary {
+  color: var(--color-navy);
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  padding-right: 32px;
+  position: relative;
+}
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+.faq-list summary:after {
+  content: "+";
+  position: absolute;
+  right: 4px;
+  top: -2px;
+  color: var(--color-teal-dark);
+  font-size: 26px;
+  font-weight: 400;
+}
+.faq-list details[open] summary:after {
+  content: "−";
+}
+.faq-list details p {
+  margin-top: 12px;
+  max-width: 650px;
 }
 article,
 .roles li {
@@ -565,6 +645,9 @@ textarea {
   .brand img {
     width: 36px;
   }
+  .receive-head {
+    gap: 5%;
+  }
   nav {
     gap: 18px;
     font-size: 14px;
@@ -684,6 +767,12 @@ textarea {
     flex-direction: column;
     align-items: stretch;
     gap: 38px;
+  }
+  .receive-head,
+  .faq-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
   }
   .hero-inner {
     padding-block: 42px 60px;
