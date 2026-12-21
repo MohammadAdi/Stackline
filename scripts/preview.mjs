@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-const base = "http://127.0.0.1:3000";
+const base = process.env.TEST_URL || "http://127.0.0.1:3000";
+assert.match(base, /^http:\/\/(127\.0\.0\.1|localhost):\d+$/);
 let previous = "";
 for (const path of ["/", "/", "/privacy"]) {
   const r = await fetch(base + path);

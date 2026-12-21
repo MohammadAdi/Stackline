@@ -12,6 +12,7 @@ const title = site.name + " | " + site.title;
 export const metadata: Metadata = {
   robots: live ? undefined : { index: false, follow: false },
   metadataBase: site.url ? new URL(site.url) : undefined,
+  applicationName: site.name,
   title,
   description: site.description,
   icons: { icon: "/brand/mark.svg" },

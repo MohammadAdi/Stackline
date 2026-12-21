@@ -8,6 +8,9 @@ const origin =
 if (origin && !/^https:\/\/[a-z0-9.-]+$/i.test(origin))
   throw Error("Invalid public origin");
 const linkedin = process.env.NEXT_PUBLIC_LINKEDIN_URL || "";
+const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "";
+if (email && !/^[\w.+-]+@[\w-]+(?:\.[\w-]+)+$/.test(email))
+  throw Error("Invalid public contact email");
 if (
   linkedin &&
   !/^https:\/\/(www\.)?linkedin\.com\/(in|company)\/[\w%-]+\/?$/i.test(linkedin)
@@ -15,16 +18,13 @@ if (
   throw Error("Invalid public LinkedIn URL");
 export const site = {
   name: "Stacklane",
-  title: "Technology Talent Partner",
+  title: "Boutique Tech Talent Partner",
   description:
-    "Technology talent sourcing and practical technical conversations, led by a software engineer.",
+    "Stacklane helps companies find tech professionals through personal sourcing, initial screening and introductions led by an experienced software engineer.",
   founder: "Mohammad Adi Fadilah",
-  role: "Founder & Senior Software Engineer",
-  responseNote:
-    process.env.NEXT_PUBLIC_RESPONSE_NOTE ||
-    "Confidential conversations welcome.",
+  role: "Founder & Independent Tech Talent Partner",
   portrait: "/images/founder.webp",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
+  email,
   linkedin,
   url: origin,
 };
