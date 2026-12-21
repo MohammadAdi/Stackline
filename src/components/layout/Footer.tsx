@@ -1,7 +1,7 @@
 import { Mail, ArrowUpRight } from "lucide-react";
 import { navigation } from "@/config/navigation";
 import { site } from "@/config/site";
-import { content, services } from "@/data/content";
+import { content, hero, services } from "@/data/content";
 import { Brand } from "./Brand";
 
 export function Contact() {
@@ -41,7 +41,7 @@ export function Footer() {
             ))}
           </div>
           <div>
-            <h3>Our Services</h3>
+            <h3>{content.services}</h3>
             {services.map(({ title }, i) => (
               <a href={"/#service-" + i} key={title}>
                 {title}
@@ -51,7 +51,7 @@ export function Footer() {
           <div>
             <h3>Connect</h3>
             <a href="/#companies">Talk about a role</a>
-            <a href="/#talents">Join the network</a>
+            <a href="/#talents">{hero.join}</a>
             <Contact />
             <a href="/privacy">Privacy Policy</a>
           </div>

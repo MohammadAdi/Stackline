@@ -1,9 +1,7 @@
 import Image from "next/image";
-import { CircleCheck } from "lucide-react";
 import { site } from "@/config/site";
 import {
   services,
-  strengths,
   roles,
   content,
   hero,
@@ -48,7 +46,6 @@ export default function Home() {
         </section>
         <section id="services" className="tint section">
           <div className="wrap">
-            <p className="eyebrow center">Services</p>
             <h2 className="text-center">{content.services}</h2>
             <div className="grid md:grid-cols-3 gap-6 services">
               {services.map(({ title, text, icon: Icon }, i) => (
@@ -63,24 +60,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <section id="what-you-receive" className="section wrap">
-          <div className="receive-head">
-            <div>
-              <p className="eyebrow">For companies</p>
-              <h2>{content.receiveTitle}</h2>
-            </div>
-            <p>{content.receiveIntro}</p>
-          </div>
-          <div className="deliverables grid sm:grid-cols-2 lg:grid-cols-4">
-            {clientDeliverables.map((item, index) => (
-              <article key={item.title}>
-                <span className="step-number">0{index + 1}</span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
         <section className="section wrap split" id="approach">
           <div className="photo relative">
             <Image
@@ -92,21 +71,22 @@ export default function Home() {
             />
           </div>
           <div>
-            <p className="eyebrow">A little context</p>
-            <h2>{content.why}</h2>
+            <p className="eyebrow">Our approach</p>
+            <h2 className="text-balance">{content.why}</h2>
             <p className="my-6">{content.perspective}</p>
-            <ul className="grid gap-3">
-              {strengths.map((s) => (
-                <li
-                  key={s}
-                  className="flex gap-3 items-center font-medium text-navy"
-                >
-                  <CircleCheck className="text-teal shrink-0" size={20} />
-                  {s}
-                </li>
-              ))}
-            </ul>
+            <p>{content.example}</p>
           </div>
+        </section>
+        <section id="what-you-receive" className="section wrap deliverables">
+          <h2>{content.receiveTitle}</h2>
+          <dl>
+            {clientDeliverables.map(({ title, text }) => (
+              <div key={title}>
+                <dt>{title}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
         <section className="section tint text-center">
           <div className="wrap">
@@ -127,12 +107,7 @@ export default function Home() {
         <section id="about" className="tint section">
           <div className="wrap split">
             <div>
-              <p className="eyebrow">About Stacklane</p>
-              <h2>
-                {content.about[0]}
-                <br />
-                <em>{content.about[1]}</em>
-              </h2>
+              <h2>{content.about}</h2>
               <div className="byline">
                 {site.portrait && (
                   <div className="size-18 shrink-0 overflow-hidden rounded-full">
@@ -150,20 +125,17 @@ export default function Home() {
                   <p>{site.role}</p>
                 </div>
               </div>
-              <p className="industry-note">{content.industryNote}</p>
             </div>
             <div className="grid gap-4">
               <p>{content.founderIntro}</p>
               <p>{content.bio}</p>
-              <p>{content.connection}</p>
             </div>
           </div>
         </section>
         <section className="section tint faq-section">
           <div className="wrap faq-layout">
             <div>
-              <p className="eyebrow">Before we connect</p>
-              <h2>A few practical answers.</h2>
+              <h2>Common questions</h2>
               <p className="mt-5">{site.responseNote}</p>
             </div>
             <div className="faq-list">
@@ -183,7 +155,7 @@ export default function Home() {
             <div className="actions justify-center">
               <Trigger kind="business">{content.discuss}</Trigger>
               <Trigger kind="talent" secondary>
-                {content.register}
+                {hero.join}
               </Trigger>
             </div>
             {(site.email || site.linkedin) && (
