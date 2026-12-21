@@ -51,6 +51,26 @@ try {
     assert.equal(await hero.locator(".hero-photo img").count(), 1);
     const founder = await page.locator("#about .byline h3").innerText();
     assert.ok(!(await hero.innerText()).includes(founder));
+    assert.equal(
+      await hero.locator("h1").textContent(),
+      "Tech hiring, made personal.",
+    );
+    assert.equal(
+      await hero.locator(".lead").textContent(),
+      "We get to know your team and what you're looking for before introducing you to candidates.",
+    );
+    assert.equal(await page.locator("#services + #approach").count(), 1);
+    assert.match(await page.locator("#approach").innerText(), /11 years/);
+    assert.deepEqual(
+      await page.locator("#what-you-receive dt").allTextContents(),
+      ["Relevant candidates", "Technical insight", "Personal introductions"],
+    );
+    assert.equal(await page.locator("main ol").count(), 1);
+    assert.equal(
+      await page.getByRole("tablist", { name: "How we work" }).count(),
+      1,
+    );
+    assert.equal(await page.locator(".process ol li").count(), 4);
     const screenshot = (file, fullPage = false) =>
       page.screenshot({
         path: folder + "/" + file + ".png",
@@ -183,16 +203,22 @@ try {
         if (["#companies", "#talents"].includes(hash))
           await page
             .getByRole("tab", {
-              name: hash === "#talents" ? "For Talents" : "For Companies",
+              name: hash === "#talents" ? "For talent" : "For companies",
+              exact: true,
               selected: true,
             })
             .waitFor();
       }
     }
-    await page.getByRole("tab", { name: "For Talents" }).press("ArrowLeft");
+    const talentTab = page.getByRole("tab", {
+      name: "For talent",
+      exact: true,
+    });
+    await talentTab.press("ArrowLeft");
     await page.getByText("Share the context").waitFor();
-    await page.getByRole("tab", { name: "For Talents" }).click();
+    await talentTab.click();
     await page.getByText("Connect with an employer").waitFor();
+    assert.equal(await page.locator(".process ol li").count(), 4);
     for (const trigger of await page.locator(".process .btn,.cta .btn").all()) {
       await trigger.click();
       await dialog.waitFor();

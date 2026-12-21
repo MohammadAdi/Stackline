@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import { content, steps } from "@/data/content";
+import { audienceLabels } from "@/config/navigation";
+import { content, hero, steps } from "@/data/content";
 import { Trigger } from "@/components/forms/Dialog";
 
 const groups = ["companies", "talents"] as const;
@@ -26,9 +27,8 @@ export function Process() {
       {groups.map((key) => (
         <span key={key} id={key} className="absolute top-0 left-0" />
       ))}
-      <p className="eyebrow center">The first conversation</p>
-      <h2>A straightforward way to start</h2>
-      <div className="switch" role="tablist" aria-label="How it works">
+      <h2 id="process-title">{content.process}</h2>
+      <div className="switch" role="tablist" aria-labelledby="process-title">
         {groups.map((key, i) => (
           <button
             key={key}
@@ -47,7 +47,7 @@ export function Process() {
               }
             }}
           >
-            {i ? "For Talents" : "For Companies"}
+            {audienceLabels[key]}
           </button>
         ))}
       </div>
@@ -62,7 +62,7 @@ export function Process() {
           ))}
         </ol>
         {active ? (
-          <Trigger kind="talent">{content.register}</Trigger>
+          <Trigger kind="talent">{hero.join}</Trigger>
         ) : (
           <Trigger kind="business">{content.discuss}</Trigger>
         )}

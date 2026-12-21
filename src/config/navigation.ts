@@ -1,7 +1,12 @@
+export const audienceLabels = {
+  companies: "For companies",
+  talents: "For talent",
+};
+
 export const navigation = [
-  ["For companies", "companies"],
-  ["For talent", "talents"],
-  ["Services", "services"],
+  [audienceLabels.companies, "companies"],
+  [audienceLabels.talents, "talents"],
+  ["Our services", "services"],
   ["Approach", "approach"],
-  ["About", "about"],
+  ["Meet the founder", "about"],
 ];

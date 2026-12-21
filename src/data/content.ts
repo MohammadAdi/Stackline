@@ -25,42 +25,31 @@ export const services = [
   {
     icon: UserSearch,
     title: "IT Talent Sourcing",
-    text: "I look for people whose experience fits the work, the team and the direction of the role.",
+    text: "We find technology professionals whose experience fits the work your team needs to do.",
   },
   {
     icon: ClipboardCheck,
     title: "Technical Screening",
-    text: "I discuss past projects, decisions and trade-offs so the conversation goes beyond a list of keywords.",
+    text: "We ask candidates about systems they've built, problems they've solved and the decisions behind their work.",
   },
   {
     icon: Handshake,
     title: "Recruitment Partnership",
-    text: "Bring me in when you need focused support for a technology search or an extra technical perspective.",
+    text: "We help recruitment agencies, IT outsourcing providers and hiring teams source and screen candidates.",
   },
-];
-export const strengths = [
-  "11 years in software engineering",
-  "Experience across several industries",
-  "Practical conversations about real work",
-  "Clear communication on both sides",
-  "Candidate consent before an introduction",
 ];
 export const clientDeliverables = [
   {
-    title: "Start with the role",
-    text: "We talk through the team, the systems and the problem the new person needs to help solve.",
+    title: "Relevant candidates",
+    text: "We look for people who have handled the kinds of problems your new hire will face.",
   },
   {
-    title: "Search with context",
-    text: "I look for relevant experience and a genuine interest in the opportunity.",
+    title: "Technical insight",
+    text: "Conversations about past projects help us identify a candidate's strengths and questions worth exploring in your interview.",
   },
   {
-    title: "Have a technical conversation",
-    text: "Candidates can explain what they built, why they made certain decisions and what they want next.",
-  },
-  {
-    title: "Make the introduction",
-    text: "I share a candidate’s details only after they agree to speak with your team.",
+    title: "Personal introductions",
+    text: "We explain why the role may suit each candidate and confirm they want to meet your team before introducing you.",
   },
 ];
 export const roles = [
@@ -77,24 +66,24 @@ export const steps = {
   companies: [
     [
       "Share the context",
-      "Tell me about the role, your team and the problems the new hire will solve.",
+      "Tell us what your team is working on and where you need help.",
     ],
     [
-      "I search with context",
-      "I look for people with relevant experience and a genuine interest in the opportunity.",
+      "Find candidates",
+      "We look for people with relevant experience and ask what they want from their next role.",
     ],
     [
-      "Have a technical conversation",
-      "I discuss past projects, technical decisions and trade-offs with candidates.",
+      "Discuss past work",
+      "We ask candidates about the technical decisions most relevant to your role.",
     ],
     [
-      "Make an introduction",
-      "With permission, I introduce relevant candidates and explain why the role may fit.",
+      "Meet the candidate",
+      "With the candidate's permission, we introduce you so you can discuss the role together.",
     ],
   ],
   talents: [
     [
-      "Join the network",
+      hero.join,
       "Register for free and tell us what you want from your next role.",
     ],
     [
@@ -102,8 +91,8 @@ export const steps = {
       "Walk us through your work, the tools you use and the challenges you enjoy.",
     ],
     [
-      "Explore relevant opportunities",
-      "Review roles that align with your goals, preferred work arrangement and availability.",
+      "Explore opportunities",
+      "Consider how each role fits your goals, availability and preferred way of working.",
     ],
     [
       "Connect with an employer",
@@ -112,45 +101,44 @@ export const steps = {
   ],
 };
 export const content = {
-  services: "Where I can help",
-  why: "Technical context matters in hiring.",
-  perspective:
-    "I have spent 11 years building software and working with technical teams. That experience helps me ask better questions about the work, without turning a first conversation into an exam.",
-  expertise: "Roles I currently work with",
+  services: "Our services",
+  why: "An engineer's perspective on hiring",
+  perspective: `${site.name} is led by a software engineer with 11 years of industry experience. That background shapes the questions we ask about how candidates work.`,
+  example:
+    "For example, when a backend developer describes a service they built, we might ask how they traced a production issue, why they chose that fix and what they'd do differently today.",
+  expertise: "Roles we cover",
   focus:
-    "My background is strongest in backend and enterprise software, but the conversations are shaped around the role—not a single technology stack.",
-  about: ["An engineer’s view", "of technology hiring."],
-  founderIntro: `${site.name} is an independent technology talent initiative led by ${site.founder}, a Senior Software Engineer with 11 years of experience in software development, technical leadership, enterprise applications and system integration.`,
-  bio: "He has worked across automotive, banking, insurance, mining and manufacturing. His technical background includes C#, .NET, SQL Server and Azure, as well as recruitment automation and CRM systems.",
-  connection:
-    "That is the perspective behind Stacklane. Each conversation covers the work a team needs to do and what a candidate wants to learn next.",
-  industryNote:
-    "Experience across automotive, banking, insurance, mining and manufacturing.",
+    "We recruit across these roles. Our founder's deepest technical experience is in backend engineering and enterprise software. We agree with you on what we can assess directly for each role.",
+  process: "How we work",
+  about: "Meet the founder",
+  founderIntro: `${site.founder} founded ${site.name} and runs it independently. In 11 years as a software engineer, he has led technical teams, built enterprise applications and integrated systems across automotive, banking, insurance, mining and manufacturing.`,
+  bio: "His work includes recruitment automation and CRM systems built with C#, .NET, SQL Server and Azure.",
   cta: "Have a technology role to talk through?",
   invite:
     "Send the context you have. We can work out the next step in a confidential conversation.",
   discuss: "Talk about a role",
-  register: "Join the network",
   disclosure: `Independently operated by ${site.founder}.`,
-  receiveTitle: "A practical way to start",
-  receiveIntro:
-    "You do not need a perfect job description before reaching out. A short conversation is enough to understand whether I can help.",
+  receiveTitle: "What you can expect",
   faq: [
     [
-      "What kind of roles do you work with?",
-      "I currently work with software engineering, backend and frontend development, fullstack development, QA, cloud and DevOps, database engineering, and business or system analysis roles.",
+      "How do we get started?",
+      "Tell us about your team and the work you need help with. We can discuss the role even if you're still writing the job description.",
     ],
     [
-      "What does a technical conversation cover?",
-      "We talk about past work, technical decisions and trade-offs. The scope is agreed with the hiring team so it stays relevant to the role.",
+      "What does technical screening involve?",
+      "We agree on the skills to explore with the hiring team. Candidates then walk us through a project, their own contribution and the trade-offs they considered.",
     ],
     [
-      "Do you share candidate details without permission?",
-      "No. I ask for permission before making an identifiable introduction to a prospective employer.",
+      "Do you share candidate profiles without permission?",
+      "No. We ask for your permission before sharing your profile with each prospective employer.",
     ],
     [
-      "Does joining the network guarantee a job?",
-      "No. Joining is free and simply creates an opportunity to hear about relevant roles. The decision remains with the candidate and employer.",
+      "Is joining the talent network free?",
+      "Yes. Joining is free, and you choose whether to receive notifications about future opportunities.",
+    ],
+    [
+      "Does joining guarantee employment?",
+      "No. You decide which introductions to accept, and each employer makes its own hiring decisions.",
     ],
   ],
 };
