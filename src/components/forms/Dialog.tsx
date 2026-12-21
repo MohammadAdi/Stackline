@@ -183,6 +183,7 @@ function InquiryDialog({
                   type,
                   optional,
                   options,
+                  hint,
                   wide,
                   placeholder,
                 }) => {
@@ -193,7 +194,10 @@ function InquiryDialog({
                     id: key,
                     required: !optional,
                     "aria-invalid": !!error,
-                    "aria-describedby": error ? key + "-error" : undefined,
+                    "aria-describedby":
+                      [hint && key + "-hint", error && key + "-error"]
+                        .filter(Boolean)
+                        .join(" ") || undefined,
                   };
                   return (
                     <div className={wide ? "sm:col-span-2" : ""} key={key}>
@@ -221,6 +225,11 @@ function InquiryDialog({
                           step={key === "years" ? 0.1 : undefined}
                           {...props}
                         />
+                      )}
+                      {hint && (
+                        <p id={key + "-hint"} className="text-sm mt-1">
+                          {hint}
+                        </p>
                       )}
                       {key === "cv" && (
                         <p className="text-sm">

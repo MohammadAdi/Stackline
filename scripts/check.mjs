@@ -3,6 +3,7 @@ import { existsSync, mkdirSync } from "node:fs";
 import assert from "node:assert/strict";
 
 const base = process.env.TEST_URL || "http://127.0.0.1:3000";
+assert.match(base, /^http:\/\/(127\.0\.0\.1|localhost):\d+$/);
 const folder = "docs/previews";
 mkdirSync(folder, { recursive: true });
 const browser = await chromium.launch({
@@ -17,6 +18,7 @@ const views = [
   ["laptop", 1280, 800],
   ["tablet", 768, 1024],
   ["mobile", 390, 844],
+  ["small", 360, 800],
 ];
 try {
   for (const [name, width, height] of views) {
@@ -47,9 +49,34 @@ try {
       );
     });
     const hero = page.locator("#home");
+    const title = "Stacklane | Boutique Tech Talent Partner";
+    assert.equal(await page.title(), title);
+    assert.equal(
+      await page.locator('meta[property="og:title"]').getAttribute("content"),
+      title,
+    );
+    assert.equal(await page.locator("h1").count(), 1);
+    assert.ok(
+      await page.evaluate(() => {
+        const ids = Array.from(
+          document.querySelectorAll("[id]"),
+          (el) => el.id,
+        );
+        return ids.length === new Set(ids).size;
+      }),
+    );
     assert.equal(await hero.locator("img").count(), 1);
     assert.equal(await hero.locator(".hero-photo img").count(), 1);
     const founder = await page.locator("#about .byline h3").innerText();
+    assert.equal(founder, "Mohammad Adi Fadilah");
+    assert.match(
+      await page.locator("#about").innerText(),
+      /Founder & Independent Tech Talent Partner/,
+    );
+    assert.match(
+      await page.locator("#about").innerText(),
+      /I personally handle each search and introduction/,
+    );
     assert.ok(!(await hero.innerText()).includes(founder));
     assert.equal(
       await hero.locator("h1").textContent(),
@@ -57,20 +84,70 @@ try {
     );
     assert.equal(
       await hero.locator(".lead").textContent(),
-      "We get to know your team and what you're looking for before introducing you to candidates.",
+      "Stacklane helps companies find technology professionals whose experience fits the work ahead. I speak with hiring teams and candidates personally to understand what each side is looking for.",
     );
     assert.equal(await page.locator("#services + #approach").count(), 1);
-    assert.match(await page.locator("#approach").innerText(), /11 years/);
+    assert.match(await hero.innerText(), /software engineer with 10\+ years/);
+    assert.match(
+      await page.locator("#approach").innerText(),
+      /equipment maintenance workflows/,
+    );
+    assert.equal(
+      await page.locator("#sample-label:visible").innerText(),
+      "Fictional example",
+    );
+    assert.equal(
+      await page
+        .locator("#what-you-receive a, #what-you-receive button")
+        .count(),
+      0,
+    );
+    assert.equal(
+      await page.locator("#what-you-receive dd").first().innerText(),
+      "Business Analyst",
+    );
     assert.deepEqual(
       await page.locator("#what-you-receive dt").allTextContents(),
-      ["Relevant candidates", "Technical insight", "Personal introductions"],
+      [
+        "Position",
+        "Experience",
+        "Relevant work",
+        "Why this may fit",
+        "Worth exploring",
+      ],
     );
     assert.equal(await page.locator("main ol").count(), 1);
     assert.equal(
-      await page.getByRole("tablist", { name: "How we work" }).count(),
+      await page.getByRole("tablist", { name: "How It Works" }).count(),
       1,
     );
     assert.equal(await page.locator(".process ol li").count(), 4);
+    const contact = page.locator("#about .contact-links a");
+    const partner = page.locator("#partners a");
+    assert.equal(
+      await page.locator("#partners button, #partners form").count(),
+      0,
+    );
+    if (await contact.count()) {
+      assert.equal(await partner.innerText(), "Explore a Partnership");
+      assert.equal(
+        await partner.getAttribute("href"),
+        await contact.first().getAttribute("href"),
+      );
+      assert.match(
+        await partner.getAttribute("href"),
+        /^(mailto:|https:\/\/(www\.)?linkedin\.com\/)/,
+      );
+      assert.equal(await partner.getAttribute("rel"), "noopener noreferrer");
+    } else {
+      assert.equal(await partner.count(), 0);
+      assert.equal(await page.locator(".contact-links").count(), 0);
+    }
+    for (const location of ["#home", "#steps", "#connect"])
+      assert.match(
+        await page.locator(location + " .preview-note").innerText(),
+        /Preview only.*fictional details.*don’t send or save/,
+      );
     const screenshot = (file, fullPage = false) =>
       page.screenshot({
         path: folder + "/" + file + ".png",
@@ -86,7 +163,7 @@ try {
               .right < innerWidth,
             ...Array.from(
               document.querySelectorAll(
-                "article,dialog,button,h1,h2,.roles li",
+                "article,dialog,button,h1,h2,h3,.roles li, header .wrap, .deliverables dd, .footer-grid, summary",
               ),
               (el) => el.scrollWidth <= el.clientWidth + 1,
             ),
@@ -97,8 +174,7 @@ try {
       );
     await fit();
     await screenshot(name);
-    if (name === "desktop" || name === "mobile")
-      await screenshot(name + "-full", true);
+    if (name !== "small") await screenshot(name + "-full", true);
     console.log(name, "rendered");
     const button = (label) =>
       page.getByRole("button", { name: label, exact: true });
@@ -108,14 +184,37 @@ try {
       await dialog.waitFor({ state: "detached" });
     };
     for (const talent of [false, true]) {
-      const label = talent ? "Join our network" : "Let's talk";
+      const label = talent ? "Join the Talent Network" : "Find Candidates";
       await page
         .locator("#home")
         .getByRole("button", { name: label, exact: true })
         .click();
       await dialog.waitFor();
+      assert.equal(
+        await dialog.locator("h2").innerText(),
+        talent ? "Join the Talent Network" : "Who are you looking for?",
+      );
       await fit();
       assert.match(await dialog.innerText(), /Preview mode/);
+      if (talent) {
+        assert.equal(
+          await dialog.getByLabel("Key skills and tools").getAttribute("name"),
+          "stack",
+        );
+        assert.match(
+          await dialog.innerText(),
+          /Process mapping, Figma, SQL or test automation/,
+        );
+      } else {
+        for (const field of [
+          "Position to fill",
+          "Number of hires",
+          "Additional details",
+        ])
+          assert.ok(await dialog.getByLabel(field).isVisible());
+      }
+      if (name === "small")
+        await screenshot(talent ? "talent-small" : "business-small");
       if (name === "desktop") {
         if (talent) await page.setViewportSize({ width, height: 1050 });
         await screenshot(talent ? "talent-registration" : "business-inquiry");
@@ -132,10 +231,14 @@ try {
       for (const [k, v] of Object.entries({
         name: "Test User",
         email: "invalid",
-        position: "Engineer",
+        position: "Business Analyst",
         phone: "+62000000000",
         ...(talent
-          ? { years: "5", stack: "TypeScript", linkedin: "https://example.org" }
+          ? {
+              years: "5",
+              stack: "Process mapping, Figma, SQL or test automation",
+              linkedin: "https://example.org",
+            }
           : { count: "2", company: "Test" }),
       }))
         await fill(k, v);
@@ -155,12 +258,20 @@ try {
         await fill("linkedin", "https://www.linkedin.com/in/example");
         const checks = dialog.getByRole("checkbox");
         assert.equal(await checks.count(), 3);
+        assert.deepEqual(
+          await checks.evaluateAll((nodes) => nodes.map((n) => n.required)),
+          [true, false, false],
+        );
         for (const check of await checks.all())
           assert.equal(await check.isChecked(), false);
         await checks.first().check();
       }
       await submit.click();
-      await dialog.getByText(/Validation complete/).waitFor();
+      await dialog
+        .getByText("Validation complete. No information was sent or saved.", {
+          exact: true,
+        })
+        .waitFor();
       assert.equal(
         await page.evaluate(() => localStorage.length + sessionStorage.length),
         0,
@@ -182,49 +293,193 @@ try {
       await page.keyboard.press("Escape");
       assert.equal(await page.locator("#nav").isVisible(), false);
     }
-    for (const location of ["header", "footer"]) {
-      const links = page.locator(location + " a[href^='/#']");
-      for (const a of await links.all()) {
-        const hash = (await a.getAttribute("href")).slice(1);
-        if (location === "header" && hash !== "#connect" && hash !== "#home")
-          await openNav();
-        await a.click();
-        await page.waitForFunction(
-          (hash) => window.location.hash === hash,
-          hash,
-        );
-        assert.ok(
-          await page.locator(hash).evaluate((el) => {
-            const r = el.getBoundingClientRect();
-            return r.top >= 0 && r.top < innerHeight;
-          }),
-          "unreachable " + hash,
-        );
-        if (["#companies", "#talents"].includes(hash))
-          await page
-            .getByRole("tab", {
-              name: hash === "#talents" ? "For talent" : "For companies",
-              exact: true,
-              selected: true,
-            })
-            .waitFor();
-      }
-    }
     const talentTab = page.getByRole("tab", {
-      name: "For talent",
+      name: "For Talent",
       exact: true,
     });
-    await talentTab.press("ArrowLeft");
-    await page.getByText("Share the context").waitFor();
-    await talentTab.click();
-    await page.getByText("Connect with an employer").waitFor();
-    assert.equal(await page.locator(".process ol li").count(), 4);
-    for (const trigger of await page.locator(".process .btn,.cta .btn").all()) {
+    const companyTab = page.getByRole("tab", {
+      name: "For Companies",
+      exact: true,
+    });
+    const checkAudience = async (talent) => {
+      const selected = talent ? talentTab : companyTab;
+      assert.equal(await selected.getAttribute("aria-selected"), "true");
+      assert.deepEqual(
+        await page.locator("#steps li h3").allTextContents(),
+        talent
+          ? [
+              "Introduce yourself",
+              "Set your preferences",
+              "Consider an opportunity",
+              "Choose your introductions",
+            ]
+          : [
+              "Share your hiring needs",
+              "Search and screening",
+              "Review your shortlist",
+              "Interview and follow up",
+            ],
+      );
+      assert.match(
+        await page.locator("#steps").innerText(),
+        talent
+          ? /You can decline an introduction at any time/
+          : /scope and fees are agreed/,
+      );
+    };
+    const checkAction = async (location, talent) => {
+      const trigger = page.locator(location).getByRole("button", {
+        name: talent ? "Join the Talent Network" : "Find Candidates",
+        exact: true,
+      });
       await trigger.click();
       await dialog.waitFor();
+      assert.equal(
+        await dialog.locator("h2").innerText(),
+        talent ? "Join the Talent Network" : "Who are you looking for?",
+      );
       await button("Close form").click();
+      await dialog.waitFor({ state: "detached" });
+      assert.ok(await trigger.evaluate((el) => el === document.activeElement));
+    };
+    const navTargets = ["companies", "talents", "how-it-works", "about", "faq"];
+    const checkTarget = async (id) => {
+      await page.waitForURL(base + "/#" + id);
+      if (id === "companies" || id === "talents") {
+        await page
+          .getByRole("tab", {
+            name: id === "talents" ? "For Talent" : "For Companies",
+            exact: true,
+            selected: true,
+          })
+          .waitFor();
+        await checkAudience(id === "talents");
+      }
+      await page.waitForFunction((id) => {
+        const target = document.getElementById(id)?.getBoundingClientRect();
+        return (
+          target &&
+          target.top >=
+            document.querySelector("header").getBoundingClientRect().bottom -
+              1 &&
+          target.top < innerHeight
+        );
+      }, id);
+    };
+    for (const fromPrivacy of [false, true]) {
+      for (const [selector, targets] of [
+        ["header .brand", ["home"]],
+        ["#nav a", navTargets],
+        ["header .connect", ["companies"]],
+        [
+          "footer a[href^='/#']",
+          [
+            "home",
+            ...navTargets,
+            "service-0",
+            "service-1",
+            "service-2",
+            "companies",
+            "talents",
+          ],
+        ],
+      ]) {
+        const links = page.locator(selector);
+        assert.equal(await links.count(), targets.length);
+        for (const [i, id] of targets.entries()) {
+          if (fromPrivacy) {
+            await page.goto(base + "/privacy");
+            assert.equal(await page.title(), "Privacy Policy | Stacklane");
+          }
+          if (selector === "#nav a") await openNav();
+          const link = links.nth(i);
+          assert.equal(await link.getAttribute("href"), "/#" + id);
+          await link.click();
+          await checkTarget(id);
+          if (width <= 1000)
+            assert.equal(await page.locator("#nav").isVisible(), false);
+        }
+      }
     }
-    await page.getByRole("link", { name: "Privacy Policy" }).click();
+    assert.deepEqual(await page.locator("#nav a").allTextContents(), [
+      "For Companies",
+      "For Talent",
+      "How It Works",
+      "About",
+      "FAQ",
+    ]);
+    assert.equal(
+      await page.locator("header .connect").innerText(),
+      "Find Candidates",
+    );
+    for (const id of [
+      "services",
+      "approach",
+      "connect",
+      "companies",
+      "talents",
+    ]) {
+      await page.goto(base + "/#" + id);
+      await page.reload({ waitUntil: "networkidle" });
+      await checkTarget(id);
+      if (id === "companies" || id === "talents") {
+        const talent = id === "talents";
+        const box = await page.locator("#steps .btn").boundingBox();
+        assert.ok(
+          box.y >= 0 && box.y + box.height <= height,
+          "Process CTA outside viewport at " + width,
+        );
+        if (talent) {
+          await page
+            .getByText("What would make your next move worthwhile?")
+            .waitFor();
+          if (["desktop", "mobile", "small"].includes(name))
+            await screenshot("for-talent-" + name);
+        }
+        await fit();
+        await checkAction("#steps", talent);
+        await checkAction("#connect", talent);
+      }
+    }
+    for (const [key, talent] of [
+      ["ArrowLeft", false],
+      ["End", true],
+      ["Home", false],
+      ["ArrowRight", true],
+    ]) {
+      await page.getByRole("tab", { selected: true }).press(key);
+      await checkAudience(talent);
+      assert.equal(
+        new URL(page.url()).hash,
+        talent ? "#talents" : "#companies",
+      );
+      assert.ok(
+        await page
+          .getByRole("tab", { selected: true })
+          .evaluate((el) => el === document.activeElement),
+      );
+    }
+    await companyTab.click();
+    await checkAudience(false);
+    await talentTab.click();
+    await checkAudience(true);
+    assert.equal(await page.locator("#faq details").count(), 7);
+    for (const summary of await page.locator("#faq summary").all()) {
+      await summary.press("Enter");
+      assert.ok(await summary.evaluate((el) => el.parentElement.open));
+      await fit();
+      await summary.press("Space");
+      assert.ok(await summary.evaluate((el) => !el.parentElement.open));
+    }
+    await page.getByText("Who can see my profile?").click();
+    await page.locator("#faq a").click();
+    await page.locator(".policy").waitFor();
+    await page.locator("footer .brand").click();
+    await checkTarget("home");
+    await page
+      .locator("footer")
+      .getByRole("link", { name: "Privacy Policy" })
+      .click();
     await page.locator(".policy").waitFor();
     await page.getByText("Return to Stacklane").click();
     await page.locator(".hero").waitFor();

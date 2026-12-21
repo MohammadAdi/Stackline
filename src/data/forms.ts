@@ -8,6 +8,7 @@ type Field = {
   optional?: boolean;
   wide?: boolean;
   placeholder?: string;
+  hint?: string;
 };
 const name = { key: "name", label: "Full Name" };
 const phone = { key: "phone", label: "WhatsApp Number", type: "tel" };
@@ -17,8 +18,8 @@ export const fields: Record<Audience, Field[]> = {
     { key: "company", label: "Company Name" },
     { key: "email", label: "Work Email", type: "email" },
     phone,
-    { key: "position", label: "Job Position Required", wide: true },
-    { key: "count", label: "Number of Talents Required", type: "number" },
+    { key: "position", label: "Position to fill", wide: true },
+    { key: "count", label: "Number of hires", type: "number" },
     {
       key: "engagement",
       label: "Engagement Type",
@@ -26,7 +27,7 @@ export const fields: Record<Audience, Field[]> = {
     },
     {
       key: "details",
-      label: "Additional Requirements",
+      label: "Additional details",
       type: "textarea",
       optional: true,
       wide: true,
@@ -38,7 +39,11 @@ export const fields: Record<Audience, Field[]> = {
     phone,
     { key: "position", label: "Current Position" },
     { key: "years", label: "Years of Experience", type: "number" },
-    { key: "stack", label: "Primary Technology Stack" },
+    {
+      key: "stack",
+      label: "Key skills and tools",
+      hint: "Process mapping, Figma, SQL or test automation",
+    },
     {
       key: "arrangement",
       label: "Preferred Work Arrangement",
@@ -61,15 +66,14 @@ export const fields: Record<Audience, Field[]> = {
 };
 export const formCopy = {
   business: {
-    title: "Business Inquiry",
-    intro:
-      "Share the essentials. We can clarify the rest in a confidential conversation.",
+    title: "Who are you looking for?",
+    intro: "Tell me about the role and the work your new hire will take on.",
     action: "Send Inquiry",
   },
   talent: {
-    title: "Join Our Talent Network",
+    title: "Join the Talent Network",
     intro:
-      "Joining is free. Registration takes a few minutes and does not guarantee employment. We share your information with prospective employers only with your permission.",
+      "Joining is free and does not guarantee a job. I’ll ask for your permission before sharing your profile with each prospective employer.",
     action: "Register",
   },
   preview:
@@ -78,7 +82,7 @@ export const formCopy = {
   consent:
     "I agree to the use of my information for recruitment as described in the",
   error:
-    "We couldn’t confirm receipt. Please check your connection and try again.",
+    "Receipt couldn’t be confirmed. Please check your connection and try again.",
   size: "Please shorten your entries. The total exceeds 16 KB.",
   limit: "Too many attempts. Please wait before trying again.",
   duplicate:

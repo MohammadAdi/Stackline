@@ -76,7 +76,7 @@ a:hover {
   color: var(--color-teal-dark);
 }
 :focus-visible {
-  outline: 3px solid #45bdae;
+  outline: 3px solid var(--color-teal-dark);
   outline-offset: 4px;
 }
 .wrap {
@@ -181,7 +181,7 @@ nav {
 .hero .lead {
   font-size: clamp(17px, 1.35vw, 19px);
   line-height: 1.6;
-  max-width: 460px;
+  max-width: 540px;
   text-wrap: pretty;
   margin-top: 20px;
   letter-spacing: -0.01em;
@@ -220,6 +220,21 @@ nav {
 .hero-photo img {
   border-radius: 14px;
 }
+.credibility {
+  margin-top: 16px;
+  padding-left: 14px;
+  border-left: 2px solid var(--color-teal);
+  font-size: 15px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.preview-note,
+.cta .preview-note {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
 .photo img {
   border-radius: 24px;
 }
@@ -236,28 +251,19 @@ nav {
 .roles {
   margin-top: 44px;
 }
-.deliverables {
-  display: grid;
-  grid-template-columns: 2fr 3fr;
-  gap: 6%;
-  border-top: 1px solid var(--color-line);
-}
 .deliverables h2 {
   text-wrap: balance;
 }
-.deliverables dl > div + div {
+.deliverables dl > div {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 16px;
   border-top: 1px solid var(--color-line);
-  margin-top: 24px;
-  padding-top: 24px;
+  padding-block: 14px;
 }
 .deliverables dt {
   color: var(--color-navy);
-  font-family: var(--font-heading);
-  font-size: 20px;
-  font-weight: 750;
-  letter-spacing: -0.027em;
-  line-height: 1.3;
-  margin-bottom: 8px;
+  font-weight: 650;
 }
 .faq-section {
   background: #eef5f7;
@@ -345,17 +351,14 @@ article p,
   align-items: center;
 }
 .photo {
-  height: 100%;
-  min-height: 472px;
+  aspect-ratio: 1.35;
 }
 .roles li {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 14px;
-  font-weight: 600;
-  color: var(--color-navy);
-  padding: 28px 8px;
+  padding: 24px 8px 0;
   border-radius: 0;
   border: 0;
   border-top: 1px solid var(--color-line);
@@ -363,13 +366,18 @@ article p,
   box-shadow: none;
 }
 .roles svg {
+  flex-shrink: 0;
   color: var(--color-teal);
+}
+.roles h3 {
+  font-size: 19px;
+  text-wrap: balance;
 }
 .switch {
   display: inline-flex;
   gap: 4px;
   padding: 5px;
-  margin: 32px 0 48px;
+  margin: 24px 0;
   border-radius: 12px;
   background: #edf3f6;
 }
@@ -382,10 +390,20 @@ article p,
   color: white;
   background: var(--color-navy);
 }
+.process-note {
+  max-width: 38rem;
+  margin: 0 auto 20px;
+  color: var(--color-navy);
+  font-weight: 550;
+  text-wrap: balance;
+}
+#steps > div + .process-note {
+  margin-top: 12px;
+}
 .process ol {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  margin-bottom: 40px;
+  margin-top: 40px;
 }
 .process li {
   position: relative;
@@ -411,8 +429,9 @@ article p,
   height: 52px;
   margin: 0 auto 22px;
 }
-.process h3 {
+.process li h3 {
   font-size: 20px;
+  text-wrap: balance;
 }
 .byline {
   display: flex;
@@ -466,6 +485,15 @@ article p,
 }
 .cta a:hover {
   color: #71e2cf;
+}
+.cta .contact-links a {
+  color: #71e2cf;
+}
+.cta :focus-visible {
+  outline-color: white;
+}
+.footer-grid .contact-links {
+  margin-top: 0;
 }
 .footer-grid {
   display: grid;
@@ -726,8 +754,12 @@ textarea {
   .services h3 {
     min-height: 2.42em;
   }
-  .photo {
-    min-height: 420px;
+  .deliverables dl > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .hero .actions {
+    flex-direction: column;
   }
 }
 @media (max-width: 760px) {
@@ -741,7 +773,6 @@ textarea {
     align-items: stretch;
     gap: 38px;
   }
-  .deliverables,
   .faq-layout {
     display: flex;
     flex-direction: column;
@@ -764,10 +795,8 @@ textarea {
   .photo img {
     border-radius: 18px;
   }
-  .photo {
-    order: 1;
-    min-height: 0;
-    aspect-ratio: 1.2;
+  .deliverables .eyebrow {
+    font-size: 15px;
   }
   .section,
   #services {
@@ -808,15 +837,24 @@ textarea {
   }
   .roles li {
     flex-direction: row;
-    padding: 16px 20px;
+    align-items: start;
+    text-align: left;
+    padding: 16px 0;
   }
   .roles {
+    grid-template-columns: 1fr;
     gap: 10px;
   }
   .process ol {
     grid-template-columns: 1fr;
     text-align: left;
     gap: 0;
+  }
+  .process.section {
+    padding-top: 32px;
+  }
+  .process .switch {
+    margin: 16px 0 20px;
   }
   .process li {
     padding: 0 0 32px 66px;
@@ -903,15 +941,14 @@ textarea {
   .connect {
     min-height: 38px;
     font-size: 13px;
-    padding: 8px 12px;
+    padding: 8px 10px;
     gap: 5px;
-  }
-  .connect svg {
-    width: 15px;
   }
   .menu {
     margin-left: 5px;
-    margin-right: -8px;
+  }
+  .connect svg {
+    display: none;
   }
   .hero .actions .btn {
     padding-inline: 10px;
@@ -920,8 +957,15 @@ textarea {
   }
 }
 @media (max-width: 350px) {
-  .hero .actions {
-    flex-direction: column;
+  .brand {
+    font-size: 20px;
+  }
+  .brand img {
+    width: 26px;
+  }
+  .connect {
+    font-size: 12px;
+    padding-inline: 6px;
   }
 }
 @media (max-width: 380px) {
@@ -930,9 +974,6 @@ textarea {
   }
   .switch {
     max-width: 100%;
-  }
-  .connect svg {
-    display: none;
   }
   .switch button {
     padding-inline: 10px;

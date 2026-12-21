@@ -2,6 +2,7 @@
 import { useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { navigation } from "@/config/navigation";
+import { hero } from "@/data/content";
 import { Brand } from "./Brand";
 
 export function Header() {
@@ -42,8 +43,8 @@ export function Header() {
             </a>
           ))}
         </nav>
-        <a className="btn primary connect" href="/#connect">
-          Let’s talk <ArrowUpRight size={18} />
+        <a className="btn primary connect" href="/#companies">
+          {hero.hire} <ArrowUpRight size={18} />
         </a>
       </div>
     </header>

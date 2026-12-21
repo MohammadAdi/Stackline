@@ -5,7 +5,7 @@ import { content, hero, steps } from "@/data/content";
 import { Trigger } from "@/components/forms/Dialog";
 
 const groups = ["companies", "talents"] as const;
-export function Process() {
+export function Process({ preview }: { preview: boolean }) {
   const [active, setActive] = useState<0 | 1>(0);
   useEffect(() => {
     function sync() {
@@ -23,7 +23,10 @@ export function Process() {
     document.getElementById("tab-" + index)?.focus({ preventScroll: true });
   }
   return (
-    <section className="wrap process section text-center relative">
+    <section
+      id="how-it-works"
+      className="wrap process section text-center relative"
+    >
       {groups.map((key) => (
         <span key={key} id={key} className="absolute top-0 left-0" />
       ))}
@@ -52,6 +55,21 @@ export function Process() {
         ))}
       </div>
       <div role="tabpanel" id="steps" aria-labelledby={"tab-" + active}>
+        {active === 1 && (
+          <div className="mx-auto max-w-2xl">
+            <h3 className="text-balance">{content.talentHeading}</h3>
+            <p className="mt-3">{content.talentIntro}</p>
+          </div>
+        )}
+        <p className="process-note">
+          {active ? content.talentChoice : content.scope}
+        </p>
+        {active ? (
+          <Trigger kind="talent">{hero.join}</Trigger>
+        ) : (
+          <Trigger kind="business">{hero.hire}</Trigger>
+        )}
+        {preview && <p className="preview-note">{content.preview}</p>}
         <ol>
           {steps[groups[active]].map(([title, text], i) => (
             <li key={title}>
@@ -61,11 +79,6 @@ export function Process() {
             </li>
           ))}
         </ol>
-        {active ? (
-          <Trigger kind="talent">{hero.join}</Trigger>
-        ) : (
-          <Trigger kind="business">{content.discuss}</Trigger>
-        )}
       </div>
     </section>
   );

@@ -15,7 +15,7 @@ export function Contact() {
           href={"mailto:" + site.email}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Email Stacklane"
+          aria-label={"Email " + site.name}
         >
           <Mail size={17} /> Email
         </a>
@@ -26,7 +26,11 @@ export function Contact() {
           href={site.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Mohammad Adi Fadilah on LinkedIn"
+          aria-label={
+            site.linkedin.includes("/in/")
+              ? site.founder + " on LinkedIn"
+              : site.name + " on LinkedIn"
+          }
         >
           <Network size={17} /> LinkedIn <ArrowUpRight size={16} />
         </a>
@@ -52,7 +56,7 @@ export function Footer() {
             ))}
           </div>
           <div>
-            <h3>{content.services}</h3>
+            <h3>Services</h3>
             {services.map(({ title }, i) => (
               <a href={"/#service-" + i} key={title}>
                 {title}
@@ -61,8 +65,8 @@ export function Footer() {
           </div>
           <div>
             <h3>Connect</h3>
-            <a href="/#connect">Talk about a role</a>
-            <a href="/#connect">{hero.join}</a>
+            <a href="/#companies">{hero.hire}</a>
+            <a href="/#talents">{hero.join}</a>
             <Contact />
             <a href="/privacy">Privacy Policy</a>
           </div>
