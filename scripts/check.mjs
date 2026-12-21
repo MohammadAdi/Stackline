@@ -19,7 +19,88 @@ const views = [
   ["tablet", 768, 1024],
   ["mobile", 390, 844],
   ["small", 360, 800],
+  ["compact", 320, 640],
 ];
+
+async function checkLayout(page, width) {
+  const rect = (selector) => page.locator(selector).boundingBox();
+  const bottom = (box) => box.y + box.height;
+  const right = (box) => box.x + box.width;
+  const action = await rect("header .connect");
+  const brand = await rect("header .brand");
+  assert.ok(
+    right(brand) <= action.x && right(action) <= width,
+    "Header at " + width,
+  );
+  if (width <= 1000) {
+    const menu = await rect("header .menu");
+    assert.ok(action.height >= 44 && menu.height >= 44 && menu.width >= 44);
+    assert.ok(right(action) < menu.x && right(menu) <= width);
+  } else {
+    const nav = await rect("#nav");
+    assert.ok(right(brand) <= nav.x && right(nav) <= action.x);
+  }
+  const lead = await rect("#home .lead");
+  const experience = await rect("#home .lead + .credibility");
+  const actions = await rect("#home .credibility + .actions");
+  const note = await rect("#home .preview-note");
+  assert.ok(bottom(lead) <= experience.y && bottom(experience) <= actions.y);
+  assert.ok(bottom(actions) <= note.y);
+  const hire = await rect("#home .primary");
+  const join = await rect("#home .secondary");
+  if (join.y > hire.y) {
+    assert.ok(
+      Math.abs(join.width - hire.width) < 1 && Math.abs(hire.x - join.x) < 1,
+    );
+  } else assert.ok(right(hire) < join.x);
+  assert.equal(
+    await page.locator("#what-you-receive dl").getAttribute("aria-labelledby"),
+    "sample-label",
+  );
+  assert.ok(
+    bottom(await rect("#sample-label")) <=
+      (await rect("#what-you-receive dl")).y,
+  );
+  if (width <= 640) {
+    assert.ok(bottom(note) <= (await rect(".hero-photo")).y);
+    assert.ok(
+      bottom(await rect("#what-you-receive")) <=
+        (await rect("#approach figure")).y,
+    );
+  }
+}
+
+async function checkScrolledForm(dialog, talent) {
+  const target = talent
+    ? dialog.getByRole("checkbox").last()
+    : dialog.locator("textarea");
+  const dismiss = dialog.getByRole("button", { name: "Close form" });
+  const before = await dismiss.boundingBox();
+  assert.ok(before.width >= 44 && before.height >= 44);
+  for (const field of [target, dialog.locator("button[type=submit]")]) {
+    await field.focus();
+    await field.scrollIntoViewIfNeeded();
+    assert.ok(
+      await field.evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        const body = el.closest(".dialog-body");
+        const area = body.getBoundingClientRect();
+        return (
+          body.scrollTop > 0 &&
+          box.top >= area.top - 1 &&
+          box.bottom <= area.bottom + 1 &&
+          document.activeElement === el &&
+          document.elementFromPoint(
+            box.x + box.width / 2,
+            box.y + box.height / 2,
+          ) === el
+        );
+      }),
+      "Focused control must be reachable below the dialog heading",
+    );
+    assert.deepEqual(await dismiss.boundingBox(), before);
+  }
+}
 try {
   for (const [name, width, height] of views) {
     const page = await browser.newPage({
@@ -163,7 +244,7 @@ try {
               .right < innerWidth,
             ...Array.from(
               document.querySelectorAll(
-                "article,dialog,button,h1,h2,h3,.roles li, header .wrap, .deliverables dd, .footer-grid, summary",
+                "article,dialog,.dialog-body,button,h1,h2,h3,.roles li, header .wrap, .deliverables dd, .footer-grid, summary",
               ),
               (el) => el.scrollWidth <= el.clientWidth + 1,
             ),
@@ -173,8 +254,32 @@ try {
         "overflow at " + width,
       );
     await fit();
-    await screenshot(name);
-    if (name !== "small") await screenshot(name + "-full", true);
+    await checkLayout(page, width);
+    if (name === "mobile" || name === "small")
+      await hero.locator(".preview-note").evaluate((el) => {
+        if (el.getBoundingClientRect().bottom > innerHeight)
+          throw Error("Preview notice below fold");
+      });
+    if (name !== "compact") {
+      await screenshot(name);
+      if (name !== "small") await screenshot(name + "-full", true);
+    }
+    if (name === "tablet") {
+      for (const w of [640, 739, 740, 760, 761, 767, 768, 1000, 1001]) {
+        await page.setViewportSize({ width: w, height: 400 });
+        await checkLayout(page, w);
+        await fit();
+        if (w >= 760 && w <= 1000)
+          assert.equal(
+            await page
+              .locator(".process li")
+              .nth(1)
+              .evaluate((el) => getComputedStyle(el, "::before").display),
+            "none",
+          );
+      }
+      await page.setViewportSize({ width, height });
+    }
     console.log(name, "rendered");
     const button = (label) =>
       page.getByRole("button", { name: label, exact: true });
@@ -223,6 +328,10 @@ try {
       const submit = button("Check Details");
       await submit.click();
       await dialog.locator(".error").first().waitFor();
+      if (width <= 390) {
+        await fit();
+        await checkScrolledForm(dialog, talent);
+      }
       assert.equal(
         await dialog.locator("[aria-invalid=true]").count(),
         talent ? 10 : 7,
@@ -415,6 +524,8 @@ try {
     for (const id of [
       "services",
       "approach",
+      "what-you-receive",
+      "partners",
       "connect",
       "companies",
       "talents",
@@ -425,10 +536,11 @@ try {
       if (id === "companies" || id === "talents") {
         const talent = id === "talents";
         const box = await page.locator("#steps .btn").boundingBox();
-        assert.ok(
-          box.y >= 0 && box.y + box.height <= height,
-          "Process CTA outside viewport at " + width,
-        );
+        if (name !== "compact")
+          assert.ok(
+            box.y >= 0 && box.y + box.height <= height,
+            "Process CTA outside viewport at " + width,
+          );
         if (talent) {
           await page
             .getByText("What would make your next move worthwhile?")

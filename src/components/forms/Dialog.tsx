@@ -140,7 +140,8 @@ function InquiryDialog({
         if (e.target === e.currentTarget) close();
       }}
     >
-      <div className="dialog-body">
+      <div className="dialog-heading">
+        <h2 id="form-title">{copy[kind].title}</h2>
         <button
           type="button"
           aria-label="Close form"
@@ -149,8 +150,9 @@ function InquiryDialog({
         >
           <X size={21} />
         </button>
-        <h2 id="form-title">{copy[kind].title}</h2>
-        <p className="mt-2">{copy[kind].intro}</p>
+      </div>
+      <div className="dialog-body">
+        <p>{copy[kind].intro}</p>
         {!live && <p className="preview">{copy.preview}</p>}
         {result === "received" ? (
           <p role="status" className="preview">
