@@ -125,6 +125,7 @@ export default function Home() {
                   <p>{site.role}</p>
                 </div>
               </div>
+              {(site.email || site.linkedin) && <Contact />}
             </div>
             <div className="grid gap-4">
               <p>{content.founderIntro}</p>

@@ -425,6 +425,22 @@ article p,
 .byline p {
   margin-top: 6px;
 }
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-top: 24px;
+}
+.contact-links a {
+  color: var(--color-teal-dark);
+  font-weight: 600;
+}
+.contact-links a:hover {
+  color: var(--color-navy);
+}
+.contact-links svg {
+  flex-shrink: 0;
+}
 .cta {
   background: var(--color-deep);
   color: white;

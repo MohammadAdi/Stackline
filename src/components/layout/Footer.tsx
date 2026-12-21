@@ -1,26 +1,37 @@
-import { Mail, ArrowUpRight } from "lucide-react";
+import { Network, Mail, ArrowUpRight } from "lucide-react";
 import { navigation } from "@/config/navigation";
 import { site } from "@/config/site";
 import { content, hero, services } from "@/data/content";
 import { Brand } from "./Brand";
 
 export function Contact() {
+  if (!site.email && !site.linkedin) return null;
+
   return (
-    <>
+    <div className="contact-links" aria-label="Founder contact">
       {site.email && (
         <a
           className="inline-flex items-center gap-2"
           href={"mailto:" + site.email}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Email Stacklane"
         >
           <Mail size={17} /> Email
         </a>
       )}
       {site.linkedin && (
-        <a className="inline-flex items-center gap-1" href={site.linkedin}>
-          LinkedIn <ArrowUpRight size={16} />
+        <a
+          className="inline-flex items-center gap-1"
+          href={site.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Mohammad Adi Fadilah on LinkedIn"
+        >
+          <Network size={17} /> LinkedIn <ArrowUpRight size={16} />
         </a>
       )}
-    </>
+    </div>
   );
 }
 export function Footer() {
@@ -50,8 +61,8 @@ export function Footer() {
           </div>
           <div>
             <h3>Connect</h3>
-            <a href="/#companies">Talk about a role</a>
-            <a href="/#talents">{hero.join}</a>
+            <a href="/#connect">Talk about a role</a>
+            <a href="/#connect">{hero.join}</a>
             <Contact />
             <a href="/privacy">Privacy Policy</a>
           </div>
